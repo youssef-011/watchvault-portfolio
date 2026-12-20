@@ -1,5 +1,7 @@
 # WatchVault · Cinema Archive
 
+[![Verify Flutter](https://github.com/youssef-011/watchvault-portfolio/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/youssef-011/watchvault-portfolio/actions/workflows/verify.yml)
+
 A Flutter watch journal for discovering films and series, tracking what you watch, and keeping personal half-star ratings. The interface pairs warm charcoal and brass with responsive navigation and a quieter light theme.
 
 ![WatchVault desktop Home in the fixture demo](docs/media/home-desktop.webp)
