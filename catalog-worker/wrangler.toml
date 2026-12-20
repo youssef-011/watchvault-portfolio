@@ -1,0 +1,22 @@
+name = "watchvault-catalog"
+main = "src/worker.mjs"
+compatibility_date = "2026-01-01"
+workers_dev = false
+preview_urls = false
+
+[observability]
+enabled = false
+
+[vars]
+WEB_ORIGINS = ""
+CACHE_CATALOG = "false"
+
+[[ratelimits]]
+name = "CATALOG_LIMIT"
+namespace_id = "60101"
+simple = { limit = 90, period = 60 }
+
+[[ratelimits]]
+name = "UPSTREAM_LIMIT"
+namespace_id = "60102"
+simple = { limit = 300, period = 60 }

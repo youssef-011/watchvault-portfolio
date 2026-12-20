@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function validRating(entry) {
+      return entry.userRating == null ||
+        (entry.status == 'watched' &&
+          entry.userRating in [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5]);
+    }
+
+    function validMedia(media, mediaKey) {
+      let fields = ['id', 'type', 'title', 'posterPath', 'overview', 'year', 'voteAverage'];
+      return media is map && media.keys().hasAll(fields) && media.keys().hasOnly(fields) &&
+        media.id is int && media.id >= -4503599627370496 && media.id <= 4503599627370496 &&
+        media.type in ['movie', 'series'] &&
+        mediaKey == media.type + ':' + string(media.id) &&
+        media.title is string && media.title.size() > 0 && media.title.size() <= 500 &&
+        (media.posterPath == null || (media.posterPath is string && media.posterPath.size() <= 1024)) &&
+        (media.overview == null || (media.overview is string && media.overview.size() <= 10000)) &&
+        (media.year == null || media.year is int) &&
+        (media.voteAverage == null || (media.voteAverage is number &&
+          media.voteAverage >= 0 && media.voteAverage <= 10));
+    }
+
+    function validEntry(entry, mediaKey) {
+      let fields = ['mediaKey', 'status', 'addedAt', 'userRating'];
+      return entry is map && entry.keys().hasAll(fields) && entry.keys().hasOnly(fields) &&
+        entry.mediaKey == mediaKey &&
+        entry.status in ['wantToWatch', 'watching', 'watched'] &&
+        entry.addedAt is string &&
+        entry.addedAt.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{3}([0-9]{3})?Z$') &&
+        validRating(entry);
+    }
+
+    function containsOnlyCatalogReference(media) {
+      return media.id < 0 ||
+        (media.id > 0 &&
+          media.title == 'Saved ' + media.type + ' #' + string(media.id) &&
+          media.posterPath == null && media.overview == null &&
+          media.year == null && media.voteAverage == null);
+    }
+
+    function validItem(mediaKey) {
+      let data = request.resource.data;
+      return data.keys().hasAll(['media', 'entry']) && data.keys().hasOnly(['media', 'entry']) &&
+        validMedia(data.media, mediaKey) && containsOnlyCatalogReference(data.media) &&
+        validEntry(data.entry, mediaKey);
+    }
+
+    match /users/{uid}/library/{mediaKey} {
+      allow get, list, delete: if owns(uid);
+      allow create: if owns(uid) && validItem(mediaKey);
+      allow update: if owns(uid) && validItem(mediaKey) &&
+        request.resource.data.media == resource.data.media &&
+        request.resource.data.entry.addedAt == resource.data.entry.addedAt;
+    }
+  }
+}
