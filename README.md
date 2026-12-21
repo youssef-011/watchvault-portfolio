@@ -11,21 +11,36 @@ Discover what to watch, move titles from **Want to Watch** to **Watched**, and k
 
 ## Cinema Archive in use
 
-![WatchVault desktop Home with a navigation rail, Trending, and Popular Movies](docs/media/home-desktop.webp)
+**Discover a title.** Desktop Home gives the featured backdrop room to breathe, with Trending films and series visible in the shelf below.
 
-*Desktop Web · 1280 × 920. The navigation rail leaves room for wider shelves and a denser view of the catalog.*
+![WatchVault desktop Web Home with a lighthouse backdrop and five illustrated movie and series posters](docs/media/home-desktop.webp)
 
-<p align="center">
-  <img src="docs/media/home-mobile.webp" width="260" alt="WatchVault mobile Web Home showing Trending and the bottom navigation">
-</p>
+*Flutter Web at 1280 × 980. These captures show a fictional catalog with original demonstration artwork. Scores shown beside the TMDB label are illustrative.*
 
-<p align="center"><em>Mobile Web · 390 × 844. Horizontal shelves and bottom navigation keep the same four destinations close at hand.</em></p>
+<table align="center">
+  <thead>
+    <tr><th scope="col">Mobile discovery</th><th scope="col">Mobile Details</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="docs/media/home-mobile.webp"><img src="docs/media/home-mobile.webp" width="245" alt="Mobile Web Home with a featured title, a shelf of illustrated posters, and bottom navigation"></a></td>
+      <td><a href="docs/media/details-mobile.webp"><img src="docs/media/details-mobile.webp" width="245" alt="Mobile Web Movie Details with a poster, a backdrop, watch status, a 0.5-star rating, and synopsis"></a></td>
+    </tr>
+  </tbody>
+</table>
 
-Both screenshots are Flutter Web captures from the credential-free fixture demo. Titles and scores are fictional. The gold artwork placeholders are part of the interface.
+*Both views are 390 × 950 Flutter Web captures.*
+
+**Make it yours.** Details places the genre, runtime and synopsis close to the controls for watch status and personal ratings.
+
+![WatchVault desktop Web Details for The Quiet Meridian showing its backdrop, Mystery genre, synopsis, Watched status, and 4.5-star personal rating](docs/media/details-desktop.webp)
+
+**From discovery to your Library.** [Open the 43-second Web walkthrough](docs/media/watchvault-walkthrough.webm). It follows one title from Home to Details, saves it, gives it 4.5 stars, then shows Search, the Watched shelf, Profile statistics, and appearance settings.
+
 
 ## The watch journal
 
-- **Discover and revisit titles.** Browse Home, search films and series, and open Details. With the optional live catalog configured, Details can show cast, related titles, and external trailer links.
+- **Discover and revisit titles.** Browse Home, search films and series, and open Details. With the optional live catalog configured, Details can show cast and related titles, and open an official trailer externally when one is available.
 - **Build a library.** Save a catalog title or add one by hand. Update its watch status, rate a watched title from 0.5 to 5, or clear its rating. Profile statistics follow the active library.
 - **Pick up where you left off.** The fixture demo keeps guest entries in memory for the current session. A reader-configured Firebase account adds session restoration and a separate persistent library.
 - **Recover gracefully.** Home keeps usable content where possible, shows a single offline state, and makes bounded retry attempts. Missing posters fall back to a stable placeholder.
