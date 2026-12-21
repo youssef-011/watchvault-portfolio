@@ -7,7 +7,7 @@ Discover what to watch, move titles from **Want to Watch** to **Watched**, and k
 [![Verify Flutter](https://github.com/youssef-011/watchvault-portfolio/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/youssef-011/watchvault-portfolio/actions/workflows/verify.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-c9a66b)](LICENSE)
 
-[Run the fixture demo](#getting-started) · [Explore the architecture](#architecture) · [Review verification](docs/VERIFICATION.md)
+[Live fixture demo](https://youssef-011.github.io/watchvault-portfolio/) · [Run locally](#getting-started) · [Explore the architecture](#architecture) · [Review verification](docs/VERIFICATION.md)
 
 ## Cinema Archive — real catalog captures
 
