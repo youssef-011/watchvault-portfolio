@@ -11,4 +11,4 @@
 
 The workflow now checks the fixture entry point separately from the default Web build. See [public Actions runs](https://github.com/youssef-011/watchvault-portfolio/actions/workflows/verify.yml?query=branch%3Amain) for results on the current revision. The private academic release has a separate acceptance record.
 
-Test and build outputs were generated outside the export folder. The published screenshots and walkthrough are existing WV16 Flutter Web captures made with a separate fictional fixture catalog. The bundled fixture entry point is the one exercised by public CI. The two Web maskable icons are original assets prepared for the export.
+Test and build outputs were generated outside the export folder. The README guest Profile screenshot is an existing WV13.5 Flutter Web capture. The repository also retains the earlier WV16 fixture media. Public CI exercises the bundled fixture entry point. The two Web maskable icons are original assets prepared for the export.

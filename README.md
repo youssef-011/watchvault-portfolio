@@ -11,32 +11,17 @@ Discover what to watch, move titles from **Want to Watch** to **Watched**, and k
 
 ## Cinema Archive in use
 
-**Discover a title.** Desktop Home gives the featured backdrop room to breathe, with Trending films and series visible in the shelf below.
+Browse curated shelves, search for a film or series, and open Details to see its synopsis, genres, runtime, and catalog score. When available, cast appears below the overview and the official trailer opens on its provider’s site.
 
-![WatchVault desktop Web Home with a lighthouse backdrop and five illustrated movie and series posters](docs/media/home-desktop.webp)
+Save a title to your Library, move it to **Watched**, and give it a personal rating in half-star steps. Profile shows the title counts, viewing statuses, and average personal rating for the active library.
 
-*Flutter Web at 1280 × 980. These captures show a fictional catalog with original demonstration artwork. Scores shown beside the TMDB label are illustrative.*
+<p align="center">
+  <img src="docs/media/profile-guest.webp" width="290" alt="WatchVault guest Profile with library statistics for movies, series, and watch statuses">
+</p>
 
-<table align="center">
-  <thead>
-    <tr><th scope="col">Mobile discovery</th><th scope="col">Mobile Details</th></tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><a href="docs/media/home-mobile.webp"><img src="docs/media/home-mobile.webp" width="245" alt="Mobile Web Home with a featured title, a shelf of illustrated posters, and bottom navigation"></a></td>
-      <td><a href="docs/media/details-mobile.webp"><img src="docs/media/details-mobile.webp" width="245" alt="Mobile Web Movie Details with a poster, a backdrop, watch status, a 0.5-star rating, and synopsis"></a></td>
-    </tr>
-  </tbody>
-</table>
+*Guest Profile captured in Flutter Web at 390 × 865.*
 
-*Both views are 390 × 950 Flutter Web captures.*
-
-**Make it yours.** Details places the genre, runtime and synopsis close to the controls for watch status and personal ratings.
-
-![WatchVault desktop Web Details for The Quiet Meridian showing its backdrop, Mystery genre, synopsis, Watched status, and 4.5-star personal rating](docs/media/details-desktop.webp)
-
-**From discovery to your Library.** [Open the 43-second Web walkthrough](docs/media/watchvault-walkthrough.webm). It follows one title from Home to Details, saves it, gives it 4.5 stars, then shows Search, the Watched shelf, Profile statistics, and appearance settings.
-
+To see the live poster shelves and Movie Details locally, follow the [reader-owned TMDB setup](docs/OPTIONAL_SERVICES.md#tmdb-catalog-relay). The published source also includes a credential-free fixture entry point.
 
 ## The watch journal
 

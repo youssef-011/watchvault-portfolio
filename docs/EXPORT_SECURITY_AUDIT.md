@@ -7,7 +7,7 @@ Use this addendum with the earlier private publication audit. The private reposi
 - Source was selected by path from the reviewed V2 revision. The export contains no Git objects, original commit metadata, PR records, Actions logs, or private operational documentation.
 - Exclusions include academic APKs and the handoff package, signing files and templates, deployment and migration instructions specific to the academic environment, real Firebase identifiers and relay configuration, archived design and marketing media, and the bundled TMDB logo.
 - The full app entry point still supports reader-owned services. The default source template has an empty Firebase config example and a closed Worker example. The fixture entry point supplies its own fictional data and uses the existing guest library.
-- The published screenshots and walkthrough are selected existing Flutter Web captures from a separate WV16 fixture catalog. They show original demonstration artwork, fictional titles, illustrative scores and a guest profile. Real catalog posters, trailer frames, live scores, and personal account details are excluded. Platform icon PNGs come from the Flutter platform scaffold. Font binaries are paired with their OFL files.
+- Published media include the WV13.5 guest Profile capture and archived WV16 fixture media. The Profile capture shows aggregate library counts. The fixture media show original demonstration artwork, fictional titles, and illustrative scores. Real catalog posters, trailer frames, live scores, and personal account details are excluded. Platform icon PNGs come from the Flutter platform scaffold. Font binaries are paired with their OFL files.
 
 ## Before publication
 
