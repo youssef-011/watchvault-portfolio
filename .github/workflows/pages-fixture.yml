@@ -1,0 +1,55 @@
+name: Publish WatchVault fixture
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pages-fixture.yml', 'assets/**', 'lib/**', 'pubspec.*', 'test/helpers/fake_catalog_repository.dart', 'tool/portfolio_demo.dart', 'web/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages-fixture
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.repository == 'youssef-011/watchvault-portfolio' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Build the pinned credential-free fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk="$RUNNER_TEMP/flutter"
+          tag=refs/tags/3.47.7
+          git init "$sdk"
+          git -C "$sdk" fetch --depth=1 --no-tags https://github.com/flutter/flutter.git "$tag:$tag"
+          test "$(git -C "$sdk" rev-parse "$tag^{commit}")" = abaf9c523780a608bd46686fd5e53740a07077f8
+          git -C "$sdk" checkout --detach "$tag"
+          export PATH="$sdk/bin:$PATH"
+          flutter pub get --enforce-lockfile
+          flutter build web --no-pub --release --no-web-resources-cdn --target=tool/portfolio_demo.dart --base-href=/watchvault-portfolio/
+          grep -Fq '<base href="/watchvault-portfolio/">' build/web/index.html
+          test -s build/web/main.dart.js
+          if grep -rIqE -- '-----BEGIN [A-Z ]*PRIVATE KEY-----|github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|AIza[A-Za-z0-9_-]{35}' build/web; then
+            echo 'Credential-shaped text found in Pages build'
+            exit 1
+          fi
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          path: build/web
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
+
