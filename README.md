@@ -120,6 +120,6 @@ Search for **The Meridian Signal**, open Details, save it, then mark it Watched 
 
 ## License and attribution
 
-Created by **Youssef Zenhom**, with Codex assistance under the owner’s direction. Original WatchVault work is covered by the [MIT license](LICENSE). Fonts, platform assets, dependencies, and live catalog content retain their own terms. [Contributor attribution](docs/ATTRIBUTION.md) · [Third-party notices](docs/THIRD_PARTY_NOTICES.md)
+Created by **Youssef Zenhome**, with Codex assistance under the owner’s direction. Original WatchVault work is covered by the [MIT license](LICENSE). Fonts, platform assets, dependencies, and live catalog content retain their own terms. [Contributor attribution](docs/ATTRIBUTION.md) · [Third-party notices](docs/THIRD_PARTY_NOTICES.md)
 
 This product uses the TMDB API but is not endorsed or certified by TMDB.
