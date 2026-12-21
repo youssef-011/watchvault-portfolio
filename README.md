@@ -9,19 +9,47 @@ Discover what to watch, move titles from **Want to Watch** to **Watched**, and k
 
 [Run the fixture demo](#getting-started) · [Explore the architecture](#architecture) · [Review verification](docs/VERIFICATION.md)
 
-## Cinema Archive in use
+## Cinema Archive — real catalog captures
 
-Browse curated shelves, search for a film or series, and open Details to see its synopsis, genres, runtime, and catalog score. When available, cast appears below the overview and the official trailer opens on its provider’s site.
+The images below are archived captures of the actual WatchVault interface from WV13.5 and WV15, with live catalog content visible at the time of capture. The public source runs independently with fictional fixtures; configure your own services to explore the live catalog.
 
-Save a title to your Library, move it to **Watched**, and give it a personal rating in half-star steps. Profile shows the title counts, viewing statuses, and average personal rating for the active library.
+### Desktop discovery
+
+![WatchVault desktop Home with an Avengers: Doomsday feature, Trending shelf, and side navigation](docs/media/avengers-desktop.webp)
+
+*1280 × 980 · Featured-title carousel, horizontal poster shelves, and desktop navigation.*
+
+### Mobile experience
 
 <p align="center">
-  <img src="docs/media/profile-guest.webp" width="290" alt="WatchVault guest Profile with library statistics for movies, series, and watch statuses">
+  <a href="docs/media/avengers-mobile.webp"><img src="docs/media/avengers-mobile.webp" width="250" alt="Mobile Home — Avengers: Doomsday and Trending posters"></a>
+  <a href="docs/media/john-wick-details.webp"><img src="docs/media/john-wick-details.webp" width="250" alt="Mobile Movie Details — John Wick: Chapter 4, metadata, and synopsis"></a>
 </p>
 
-*Guest Profile captured in Flutter Web at 390 × 865.*
+<p align="center"><strong>Discovery</strong> · <strong>Movie Details</strong></p>
 
-To see the live poster shelves and Movie Details locally, follow the [reader-owned TMDB setup](docs/OPTIONAL_SERVICES.md#tmdb-catalog-relay). The published source also includes a credential-free fixture entry point.
+<p align="center">
+  <a href="docs/media/john-wick-cast.webp"><img src="docs/media/john-wick-cast.webp" width="250" alt="Mobile Details — official trailer action, cast portraits, and similar titles"></a>
+  <a href="docs/media/profile-guest.webp"><img src="docs/media/profile-guest.webp" width="250" alt="Guest Profile — library statistics and sign-in options"></a>
+</p>
+
+<p align="center"><strong>Cast &amp; trailer</strong> · <strong>Profile &amp; statistics</strong></p>
+
+*390 × 865 · Responsive Flutter Web captures, not native Android screenshots.*
+
+### Immersive Movie Details
+
+![WatchVault desktop Dune: Part Three Details with backdrop, synopsis, status controls, and external official-trailer action](docs/media/dune-details.webp)
+
+*1280 × 980 · Movie metadata, watch status, synopsis, crew, and trailer preview. The trailer action opens the provider’s site.*
+
+### From discovery to your Library
+
+[▶ Watch the 28-second interface walkthrough](docs/media/dune-library.webm) — save a title, mark it **Watched**, assign a half-star rating, and review the Library entry.
+
+The walkthrough is a silent recording of the WatchVault UI. It is not a movie trailer.
+
+*Catalog artwork, names, scores and release metadata are shown as captured, not independently verified or current. Film posters, backdrops, cast portraits and trailer thumbnails are third-party material, not covered by the WatchVault MIT license. See [third-party notices](docs/THIRD_PARTY_NOTICES.md).*
 
 ## The watch journal
 
@@ -66,7 +94,7 @@ flowchart LR
 | Worker | **7 tests** covering request validation, origin controls, rate-limit behavior, credential handling, and upstream errors |
 | Public CI | Flutter 3.47.7 pinned to its release commit, locked dependencies, formatting, analyzer, both test suites, and credential-free Web build checks |
 
-The public export has its own local and hosted verification. Its Android source includes account-scoped local profile photos. The separately signed academic APK was accepted by its owner on a Vivo V60 Lite 5G. That acceptance applies to the private binary. This repository provides source and fixture media. [Verification record](docs/VERIFICATION.md) · [Workflow](.github/workflows/verify.yml)
+The public export has its own local and hosted verification. Its Android source includes account-scoped local profile photos. The separately signed academic APK was accepted by its owner on a Vivo V60 Lite 5G. That acceptance applies to the private binary. This repository provides source, fixture media, and archived interface captures. [Verification record](docs/VERIFICATION.md) · [Workflow](.github/workflows/verify.yml)
 
 ## Getting started
 
@@ -88,7 +116,7 @@ Search for **The Meridian Signal**, open Details, save it, then mark it Watched 
 | [`catalog-worker/`](catalog-worker/) | Optional catalog relay and Worker tests |
 | [`firestore.rules`](firestore.rules) | Owner-scoped library access and field validation |
 | [`test/`](test/) | Flutter regressions and test doubles |
-| [`docs/`](docs/) | Architecture, setup, verification, and fixture media |
+| [`docs/`](docs/) | Architecture, setup, verification, and interface media |
 
 ## License and attribution
 
